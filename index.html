@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Vote Cho Khối K51 PTT</title>
+  <style>
+    :root {
+      --bg-1: #fff0f6;
+      --bg-2: #ffe5ec;
+      --bg-3: #fff6ec;
+      --card: #ffffff;
+      --border: #ffc2d4;
+      --border-strong: #ff6b9d;
+      --ink: #241926;
+      --muted: #6c5870;
+      --pink: #e60073;
+      --purple: #7b2cbf;
+      --orange: #ff7b00;
+      --green: #009e60;
+      --red: #d90429;
+      --shadow: 0 12px 30px rgba(230, 0, 115, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 175, 204, 0.42), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(216, 180, 254, 0.38), transparent 40%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      color: var(--ink);
+      padding-bottom: 64px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #ffd6e7;
+      box-shadow: 0 4px 16px rgba(230, 0, 115, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--pink);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink);
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #fff0f6;
+      border: 1px solid #ffc2d4;
+    }
+
+    .btn-vip-top {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7b00, #ff007f);
+      box-shadow: 0 4px 12px rgba(255, 0, 127, 0.25);
+      cursor: pointer;
+    }
+
+    .btn-admin-top {
+      border: 1.5px solid #9d4edd;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--purple);
+      background: #f8efff;
+      cursor: pointer;
+    }
+
+    .wrap {
+      width: 94%;
+      max-width: 720px;
+      margin: 22px auto 0;
+      background: var(--card);
+      border-radius: 24px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .profile-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple);
+      background: #f5ebff;
+      border: 1px solid #dec2ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--pink);
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .vip-cta-row {
+      margin-bottom: 16px;
+    }
+
+    .btn-vip-main {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff7b00, #ff007f, #7b2cbf);
+      box-shadow: 0 6px 18px rgba(255, 0, 127, 0.28);
+      cursor: pointer;
+    }
+
+    .status-box {
+      background: #fff3f8;
+      border: 1.5px dashed var(--border-strong);
+      color: var(--pink);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 540px) {
+      .classes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .class-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding: 8px 9px;
+      border-radius: 15px;
+      background: #fff9fc;
+      border: 1.5px solid #ffd1e1;
+      box-shadow: 0 3px 10px rgba(255, 107, 157, 0.1);
+    }
+
+    .btn-vote {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff416c, #ff7b00);
+      cursor: pointer;
+    }
+
+    .btn-vote:disabled {
+      background: #dcdcdc;
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    .btn-vote.voted {
+      background: linear-gradient(135deg, #009e60, #52b788);
+      color: #fff;
+    }
+
+    .vote-count {
+      min-width: 40px;
+      padding: 6px 7px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid #ff6b9d;
+      color: var(--pink);
+      font-size: 13.5px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .leaderboard {
+      border-top: 2px dashed #ffc2d4;
+      padding-top: 20px;
+      text-align: left;
+    }
+
+    .leaderboard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .leaderboard-head h2 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--pink);
+    }
+
+    .btn-sync {
+      border: 1.5px solid #ff6b9d;
+      border-radius: 10px;
+      padding: 6px 12px;
+      background: #fff0f6;
+      color: var(--pink);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .top-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      border-radius: 13px;
+      background: #fff7fa;
+      border: 1.5px solid #ffe0ec;
+    }
+
+    .top-item.first {
+      background: #fff4c2;
+      border-color: #ffb703;
+    }
+
+    .top-rank {
+      width: 28px;
+      font-weight: 900;
+      color: var(--pink);
+      text-align: center;
+    }
+
+    .top-class {
+      width: 56px;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+
+    .top-bar-bg {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: #ffe3ee;
+      overflow: hidden;
+    }
+
+    .top-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff007f, #ff7b00);
+      transition: width 0.3s ease;
+    }
+
+    .top-votes {
+      min-width: 64px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--pink);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(20, 8, 24, 0.6);
+      overflow-y: auto;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      border: 2px solid var(--border-strong);
+      padding: 18px;
+      text-align: left;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box.admin-box {
+      max-width: 520px;
+      border-color: #9d4edd;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px dashed #ffd6e7;
+    }
+
+    .modal-header h3 {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--pink);
+    }
+
+    .btn-x {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: #fff0f6;
+      color: var(--pink);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #ffb3ce;
+      background: #fff9fc;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-submit {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff416c, #ff7b00);
+      cursor: pointer;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .alert {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .alert.error {
+      display: block;
+      background: #ffe5ec;
+      border: 1.5px solid #ff4d6d;
+      color: var(--red);
+    }
+
+    .alert.success {
+      display: block;
+      background: #e3faf0;
+      border: 1.5px solid #00a878;
+      color: #005c43;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .admin-tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: 11px;
+      border: 1.5px solid #d8b4fe;
+      background: #faf5ff;
+      color: var(--purple);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple);
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .admin-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .admin-stat {
+      padding: 10px;
+      border-radius: 12px;
+      background: #faf5ff;
+      border: 1px solid #e2c2ff;
+      text-align: center;
+    }
+
+    .admin-stat-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--purple);
+    }
+
+    .admin-stat-txt {
+      font-size: 12px;
+      font-weight: 700;
+      color: #555;
+    }
+
+    .admin-list-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--purple);
+      margin: 10px 0 6px;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .admin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      background: #fff9fc;
+      border: 1px solid #f2cde0;
+    }
+
+    .admin-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #f3e5ff;
+      color: var(--purple);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">K51 PTT • PROFILE VOTE</div>
+    <div class="nav-actions">
+      <a href="#vote-area" class="nav-link">Bình chọn</a>
+      <a href="#top-area" class="nav-link">So Top</a>
+      <button type="button" class="btn-vip-top" id="btnOpenVipTop">💎 Mua Vip</button>
+      <button type="button" class="btn-admin-top" id="btnOpenAdmin">🔐 Admin Service</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="vote-area">
+    <div class="profile-pill">HỒ SƠ BÌNH CHỌN KHỐI K51 PTT</div>
+    <h1>Top Vote Cho Khối K51 PTT</h1>
+    <p class="sub">Mỗi người (mỗi thiết bị/tài khoản) chỉ được vote 1 lần và chỉ vote được duy nhất cho 1 lớp.</p>
+
+    <div class="vip-cta-row">
+      <button type="button" class="btn-vip-main" id="btnOpenVipMain">💎 Mua Vip (Nhập Code & Chọn Lớp)</button>
+    </div>
+
+    <div class="status-box" id="voteStatus">📢 Bạn chưa bình chọn. Hãy chọn 1 lớp duy nhất để vote!</div>
+
+    <div class="classes-grid" id="classesGrid">
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-A1" onclick="castNormalVote('A1')">Vote A1</button><div class="vote-count" id="count-A1">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-A2" onclick="castNormalVote('A2')">Vote A2</button><div class="vote-count" id="count-A2">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-A3" onclick="castNormalVote('A3')">Vote A3</button><div class="vote-count" id="count-A3">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-A4" onclick="castNormalVote('A4')">Vote A4</button><div class="vote-count" id="count-A4">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-A5" onclick="castNormalVote('A5')">Vote A5</button><div class="vote-count" id="count-A5">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D1" onclick="castNormalVote('D1')">Vote D1</button><div class="vote-count" id="count-D1">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D2" onclick="castNormalVote('D2')">Vote D2</button><div class="vote-count" id="count-D2">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D3" onclick="castNormalVote('D3')">Vote D3</button><div class="vote-count" id="count-D3">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D4" onclick="castNormalVote('D4')">Vote D4</button><div class="vote-count" id="count-D4">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D5" onclick="castNormalVote('D5')">Vote D5</button><div class="vote-count" id="count-D5">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D6" onclick="castNormalVote('D6')">Vote D6</button><div class="vote-count" id="count-D6">0</div></div>
+      <div class="class-card"><button type="button" class="btn-vote" id="btn-D7" onclick="castNormalVote('D7')">Vote D7</button><div class="vote-count" id="count-D7">0</div></div>
+    </div>
+
+    <section class="leaderboard" id="top-area">
+      <div class="leaderboard-head">
+        <h2>🏆 Bảng Xếp Hạng Top Các Lớp</h2>
+        <button type="button" class="btn-sync" onclick="refreshFromDatabase()">🔄 Cập nhật</button>
+      </div>
+      <div id="leaderboardList"></div>
+    </section>
+  </main>
+
+  <!-- Modal Mua Vip -->
+  <div class="modal" id="vipModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>💎 Mua Vip</h3>
+        <button type="button" class="btn-x" onclick="closeVipModal()">✕</button>
+      </div>
+      <div class="form-group">
+        <label for="vipCodeInput">Nhập Code Vip</label>
+        <input type="text" id="vipCodeInput" placeholder="Nhập code vip..." />
+      </div>
+      <div class="form-group">
+        <label for="vipClassSelect">Chọn lớp áp dụng</label>
+        <select id="vipClassSelect">
+          <option value="A1">Lớp A1</option>
+          <option value="A2">Lớp A2</option>
+          <option value="A3">Lớp A3</option>
+          <option value="A4">Lớp A4</option>
+          <option value="A5">Lớp A5</option>
+          <option value="D1">Lớp D1</option>
+          <option value="D2">Lớp D2</option>
+          <option value="D3">Lớp D3</option>
+          <option value="D4">Lớp D4</option>
+          <option value="D5">Lớp D5</option>
+          <option value="D6">Lớp D6</option>
+          <option value="D7">Lớp D7</option>
+        </select>
+      </div>
+      <button type="button" class="btn-submit" id="btnConfirmVip" onclick="applyVipCode()">Xác nhận</button>
+      <div class="alert" id="vipAlert"></div>
+    </div>
+  </div>
+
+  <!-- Modal Admin Service -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box admin-box">
+      <div class="modal-header">
+        <h3>🔐 Admin Service</h3>
+        <button type="button" class="btn-x" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="adminAuthView">
+        <div class="form-group">
+          <label for="adminPassInput">Nhập mật khẩu Admin Service</label>
+          <input type="password" id="adminPassInput" placeholder="Nhập mật khẩu..." />
+        </div>
+        <button type="button" class="btn-submit" id="btnAdminLogin" onclick="verifyAdminPassword()">Xác nhận</button>
+        <div class="alert" id="adminAuthAlert"></div>
+      </div>
+
+      <div id="adminMenuView" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" id="tabCodesView" onclick="switchAdminPanel('codes')">📋 Code đã dùng & còn lại</button>
+          <button type="button" class="admin-tab" id="tabCreateCode" onclick="switchAdminPanel('create')">➕ Thêm code VIP</button>
+        </div>
+
+        <div class="admin-panel active" id="panelCodesView">
+          <div class="admin-summary">
+            <div class="admin-stat">
+              <div class="admin-stat-num" id="statUnusedCount">0</div>
+              <div class="admin-stat-txt">Code còn lại chưa dùng</div>
+            </div>
+            <div class="admin-stat">
+              <div class="admin-stat-num" id="statUsedCount">0</div>
+              <div class="admin-stat-txt">Code VIP đã dùng</div>
+            </div>
+          </div>
+
+          <div class="admin-list-title">✅ Code còn lại chưa dùng</div>
+          <div class="admin-list" id="unusedCodesList"></div>
+
+          <div class="admin-list-title">🔒 Code VIP đã dùng</div>
+          <div class="admin-list" id="usedCodesList"></div>
+        </div>
+
+        <div class="admin-panel" id="panelCreateCode">
+          <div class="form-group">
+            <label for="newVipCodeName">Nhập Code mới</label>
+            <input type="text" id="newVipCodeName" placeholder="Ví dụ: k51vip2026" />
+          </div>
+          <div class="form-group">
+            <label for="newVipVoteAmount">Số vote mang lại (từ 1 đến 100)</label>
+            <input type="number" id="newVipVoteAmount" min="1" max="100" value="50" />
+          </div>
+          <div class="form-group">
+            <label for="newVipTargetClass">Lớp đã chọn trước đó (tuỳ chọn, nếu dùng trực tiếp cho lớp)</label>
+            <select id="newVipTargetClass">
+              <option value="">-- Dùng trong phần Mua Vip (chọn lớp khi nhập) --</option>
+              <option value="A1">Lớp A1</option>
+              <option value="A2">Lớp A2</option>
+              <option value="A3">Lớp A3</option>
+              <option value="A4">Lớp A4</option>
+              <option value="A5">Lớp A5</option>
+              <option value="D1">Lớp D1</option>
+              <option value="D2">Lớp D2</option>
+              <option value="D3">Lớp D3</option>
+              <option value="D4">Lớp D4</option>
+              <option value="D5">Lớp D5</option>
+              <option value="D6">Lớp D6</option>
+              <option value="D7">Lớp D7</option>
+            </select>
+          </div>
+          <button type="button" class="btn-submit" id="btnSaveNewCode" onclick="saveNewVipCode()">Lưu code</button>
+          <div class="alert" id="createCodeAlert"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var DATABASE_URL = "https://ybpuy-4b796-default-rtdb.firebaseio.com";
+    var PATH_VOTES = "k51_ptt_votes";
+    var PATH_USED = "k51_ptt_used_codes";
+    var PATH_CUSTOM = "k51_ptt_custom_codes";
+    var ADMIN_PASSWORD = "adminvncode";
+    var ALL_CLASSES = ["A1", "A2", "A3", "A4", "A5", "D1", "D2", "D3", "D4", "D5", "D6", "D7"];
+    var DEVICE_VOTE_STORAGE = "k51_ptt_single_vote_class";
+
+    var classVotes = {};
+    var customCodeMap = {};
+    var usedCodeMap = {};
+    var userVotedClass = null;
+
+    var failedLoginCount = 0;
+    var cooldownEndTime = 0;
+    var cooldownInterval = null;
+    var adminLoggedIn = fal
